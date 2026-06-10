@@ -89,6 +89,14 @@ function regionalForecastsFor(location) {
     .filter((period) => period.forecast !== "Unavailable");
 }
 
+const rainPeriodText = (periods) => {
+  const rainPeriods = periods.filter((period) => isRain(period.forecast));
+  if (!rainPeriods.length) return "No rain in listed 24h periods.";
+  return rainPeriods
+    .map((period) => `${period.time}: ${period.forecast}`)
+    .join(" / ");
+};
+
 const project = ({ latitude, longitude }) => {
   const x = ((longitude - SG_BOUNDS.minLon) / (SG_BOUNDS.maxLon - SG_BOUNDS.minLon))
     * (SG_BOUNDS.mapWidth - SG_BOUNDS.padX * 2) + SG_BOUNDS.padX;
@@ -181,9 +189,7 @@ function renderSelectedArea(areaName) {
   const regionalForecasts = regionalForecastsFor(forecast?.location);
   const region = regionalForecasts[0]?.region;
   const hasRegionalRain = regionalForecasts.some((period) => isRain(period.forecast));
-  const regionalText = regionalForecasts.length
-    ? regionalForecasts.map((period) => `${period.time}: ${period.forecast}`).join(" / ")
-    : "--";
+  const regionalText = regionalForecasts.length ? rainPeriodText(regionalForecasts) : "--";
 
   elements.selectedArea.innerHTML = forecast
     ? `
@@ -230,7 +236,7 @@ function renderSelectedSummaries(forecast) {
   if (regionalForecasts.length) {
     elements.dayCard.classList.toggle("rain", hasRegionalRain);
     elements.dayVerdict.textContent = hasRegionalRain ? "Rain" : "No Rain";
-    elements.dayMeta.innerHTML = `${escapeHtml(regionLabel)} region. <small>${regionalForecasts.length} forecast period${regionalForecasts.length === 1 ? "" : "s"}.</small>`;
+    elements.dayMeta.innerHTML = `${escapeHtml(regionLabel)} region. <small>${escapeHtml(rainPeriodText(regionalForecasts))}</small>`;
   }
 }
 
