@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Singapore Weather</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>Weather</h1>
+        <div class="topbar-actions">
+          <button id="locationButton" type="button">Use location</button>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <p class="status" id="statusStrip" role="status">Loading forecast...</p>
+
+      <section class="summary-grid" aria-label="Rain summary">
+        <article class="summary-card" id="twoHourCard">
+          <span>Next 2 hours</span>
+          <strong id="twoHourVerdict">Checking...</strong>
+          <p id="twoHourMeta">--</p>
+        </article>
+        <article class="summary-card" id="dayCard">
+          <span>24 hours</span>
+          <strong id="dayVerdict">Checking...</strong>
+          <p id="dayMeta">--</p>
+        </article>
+      </section>
+
+      <section class="map-section" aria-labelledby="mapTitle">
+        <div class="section-title">
+          <h2 id="mapTitle">Area map</h2>
+          <div class="legend" aria-label="Map legend">
+            <span><i class="legend-dot rain"></i>Rain</span>
+            <span><i class="legend-dot clear"></i>No rain</span>
+          </div>
+        </div>
+
+        <svg class="sg-map" id="sgMap" viewBox="0 0 1068 640" role="img" aria-labelledby="mapTitle mapDescription">
+          <desc id="mapDescription">Singapore map with forecast markers for each area.</desc>
+          <image href="vector-maps.svg" width="1068" height="640" aria-hidden="true"></image>
+          <g id="mapPoints"></g>
+        </svg>
+
+        <article class="selected-area" id="selectedArea">
+          <span>Selected area</span>
+          <strong>--</strong>
+          <p>--</p>
+        </article>
+      </section>
+
+      <section class="details-grid" aria-label="24 hour details">
+        <article>
+          <span>Temperature</span>
+          <strong id="temperatureValue">--</strong>
+        </article>
+        <article>
+          <span>Humidity</span>
+          <strong id="humidityValue">--</strong>
+        </article>
+        <article>
+          <span>Wind</span>
+          <strong id="windValue">--</strong>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
